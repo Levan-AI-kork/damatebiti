@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>საქართველოს ძველი ეკლესიები</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#" class="navbar__logo">
+            <svg class="navbar__logo-icon" width="30" height="30" viewBox="0 0 30 30" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="14" y="0" width="2" height="30"/>
+                    <rect x="0" y="14" width="30" height="2"/>
+                    <rect x="6" y="2" width="2" height="10"/>
+                    <rect x="2" y="6" width="10" height="2"/>
+                    <rect x="22" y="2" width="2" height="10"/>
+                    <rect x="18" y="6" width="10" height="2"/>
+                    <rect x="6" y="18" width="2" height="10"/>
+                    <rect x="2" y="22" width="10" height="2"/>
+                    <rect x="22" y="18" width="2" height="10"/>
+                    <rect x="18" y="22" width="10" height="2"/>
+                </svg>
+            <div class="navbar__logo-text">
+                <span class="navbar__logo-main">საქართველო</span>
+                <span class="navbar__logo-sub" data-i18n="logo-sub">ძველი ეკლესიები</span>
+            </div>
+        </a>
+        <ul class="navbar__links">
+            <li><a href="#about"    data-i18n="nav-history">ისტორია</a></li>
+            <li><a href="#churches" data-i18n="nav-churches">ეკლესიები</a></li>
+            <li><a href="#regions"  data-i18n="nav-regions">რეგიონები</a></li>
+            <li><a href="#location" data-i18n="nav-map">რუქა</a></li>
+            <li><a href="#visit"    data-i18n="nav-contact">კონტაქტი</a></li>
+        </ul>
+        <div class="navbar__right">
+            <a href="#visit" class="navbar__cta" data-i18n="nav-cta">მოგზაურობის დაგეგმვა</a>
+            <div class="navbar__langs">
+                <button class="navbar__lang active">ქარ</button>
+                <button class="navbar__lang">ENG</button>
+            </div>
+        </div>
+        <button class="navbar__burger" id="burgerBtn" aria-label="მენიუ">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about"    class="mobile-menu__link" data-i18n="nav-history">ისტორია</a>
+        <a href="#churches" class="mobile-menu__link" data-i18n="nav-churches">ეკლესიები</a>
+        <a href="#regions"  class="mobile-menu__link" data-i18n="nav-regions">რეგიონები</a>
+        <a href="#location" class="mobile-menu__link" data-i18n="nav-map">რუქა</a>
+        <a href="#visit"    class="mobile-menu__link" data-i18n="nav-contact">კონტაქტი</a>
+        <a href="#visit"    class="mobile-menu__cta"  data-i18n="nav-cta">მოგზაურობის დაგეგმვა</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero__content">
+            <span class="hero__tag" data-i18n="hero-tag">აღმოაჩინე საქართველო</span>
+            <h1 class="hero__title"><span data-i18n="hero-title">ღვთის სახლები</span><br><em data-i18n="hero-title-em">კლდეებსა და მთებში</em></h1>
+            <p class="hero__subtitle" data-i18n="hero-sub">საუკუნეების სიღრმიდან შემორჩენილი ქართული სულის კვალი — ეკლესიები, რომლებმაც ისტორია შეინახეს</p>
+            <a href="#churches" class="hero__btn" data-i18n="hero-btn">ეკლესიების აღმოჩენა</a>
+        </div>
+        <div class="hero__image-wrap">
+            <div class="hero__overlay"></div>
+            <img src="./ფოტო/FB_IMG_1692285570541.jpg" alt="ქართული ეკლესია" class="hero__img">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about__text fade-up">
+            <span class="section-tag" data-i18n="about-tag">ისტორია</span>
+            <h2 class="section-title"><span data-i18n="about-title">ქრისტიანობის ერთ-ერთი</span> <em data-i18n="about-title-em">უძველესი კერა</em></h2>
+            <p data-i18n="about-p1">საქართველომ ქრისტიანობა მიიღო IV საუკუნეში — 327 წელს. მას შემდეგ ქვეყანა ათასობით ეკლესიით, მონასტრით და სიონით დაიფარა, რომლებიც დღემდე დგანან.</p>
+            <p data-i18n="about-p2">თითოეული ეკლესია ამბავია — ომებისა, სიყვარულისა, რწმენისა და გამძლეობის.</p>
+        </div>
+        <div class="about__stats fade-up" data-delay="2">
+            <div class="stat">
+                <span class="stat__number">IV</span>
+                <span class="stat__label" data-i18n="stat1">საუკუნე — ქრისტიანობის მიღება</span>
+            </div>
+            <div class="stat">
+                <span class="stat__number">4000+</span>
+                <span class="stat__label" data-i18n="stat2">ეკლესია მთელ საქართველოში</span>
+            </div>
+            <div class="stat">
+                <span class="stat__number">1700</span>
+                <span class="stat__label" data-i18n="stat3">წელი ისტორია</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="churches" id="churches">
+        <div class="churches__header fade-up">
+            <span class="section-tag" data-i18n="churches-tag">ძირძველი ეკლესიები</span>
+            <h2 class="section-title"><span data-i18n="churches-title">აღმოაჩინე</span> <em data-i18n="churches-title-em">საუკუნეების მოწმეები</em></h2>
+        </div>
+        <div class="churches__grid">
+
+            <div class="church-card fade-up" data-delay="1">
+                <div class="church-card__img-wrap">
+                    <img src="./ფოტო/unnamed.webp" alt="სვეტიცხოვლის კათედრალი">
+                </div>
+                <div class="church-card__body">
+                    <span class="church-card__region" data-i18n="c1-region">მცხეთა</span>
+                    <h3 class="church-card__name" data-i18n="c1-name">სვეტიცხოვლის კათედრალი</h3>
+                    <p class="church-card__desc" data-i18n="c1-desc">ქართული მართლმადიდებლობის სულიწმიდა — XI საუკუნის შედევრი, სადაც ქრისტეს კვართი განისვენებს.</p>
+                    <a href="#" class="church-card__link" data-i18n="card-link">გაიგე მეტი</a>
+                </div>
+            </div>
+
+            <div class="church-card fade-up" data-delay="2">
+                <div class="church-card__img-wrap">
+                    <img src="./ფოტო/გელათის მონასტერი.webp" alt="გელათის მონასტერი">
+                </div>
+                <div class="church-card__body">
+                    <span class="church-card__region" data-i18n="c2-region">იმერეთი</span>
+                    <h3 class="church-card__name" data-i18n="c2-name">გელათის მონასტერი</h3>
+                    <p class="church-card__desc" data-i18n="c2-desc">დავით აღმაშენებლის მიერ დაარსებული — XII საუკუნის სამეცნიერო და სულიერი ცენტრი, UNESCO-ს მემკვიდრეობა.</p>
+                    <a href="#" class="church-card__link" data-i18n="card-link">გაიგე მეტი</a>
+                </div>
+            </div>
+
+            <div class="church-card fade-up" data-delay="3">
+                <div class="church-card__img-wrap">
+                    <img src="./ფოტო/ვარძია.jpg" alt="ვარძიის კლდის მონასტერი">
+                </div>
+                <div class="church-card__body">
+                    <span class="church-card__region" data-i18n="c3-region">სამცხე-ჯავახეთი</span>
+                    <h3 class="church-card__name" data-i18n="c3-name">ვარძიის კლდის მონასტერი</h3>
+                    <p class="church-card__desc" data-i18n="c3-desc">კლდეში ნაკვეთი XII საუკუნის ქალაქი-მონასტერი — თამარ მეფის ეპოქის სიმბოლო.</p>
+                    <a href="#" class="church-card__link" data-i18n="card-link">გაიგე მეტი</a>
+                </div>
+            </div>
+
+            <div class="church-card fade-up" data-delay="1">
+                <div class="church-card__img-wrap">
+                    <img src="./ფოტო/ალავერდი.webp" alt="ალავერდის კათედრალი">
+                </div>
+                <div class="church-card__body">
+                    <span class="church-card__region" data-i18n="c4-region">კახეთი</span>
+                    <h3 class="church-card__name" data-i18n="c4-name">ალავერდის კათედრალი</h3>
+                    <p class="church-card__desc" data-i18n="c4-desc">კახეთის სულიერი გული — XI საუკუნის გრანდიოზული ტაძარი ალაზნის ველზე.</p>
+                    <a href="#" class="church-card__link" data-i18n="card-link">გაიგე მეტი</a>
+                </div>
+            </div>
+
+            <div class="church-card fade-up" data-delay="2">
+                <div class="church-card__img-wrap">
+                    <img src="./ფოტო/მეტეხი.jpg" alt="მეტეხის ეკლესია">
+                </div>
+                <div class="church-card__body">
+                    <span class="church-card__region" data-i18n="c5-region">თბილისი</span>
+                    <h3 class="church-card__name" data-i18n="c5-name">მეტეხის ეკლესია</h3>
+                    <p class="church-card__desc" data-i18n="c5-desc">მტკვრის კლდეზე მდგომი — XIII საუკუნის ეკლესია, თბილისის ყველაზე ამოსაცნობი სიმბოლო.</p>
+                    <a href="#" class="church-card__link" data-i18n="card-link">გაიგე მეტი</a>
+                </div>
+            </div>
+
+            <div class="church-card fade-up" data-delay="3">
+                <div class="church-card__img-wrap">
+                    <img src="./ფოტო/ბოდბის მონასტერი.jpg" alt="ბოდბის მონასტერი">
+                </div>
+                <div class="church-card__body">
+                    <span class="church-card__region" data-i18n="c6-region">კახეთი</span>
+                    <h3 class="church-card__name" data-i18n="c6-name">ბოდბის მონასტერი</h3>
+                    <p class="church-card__desc" data-i18n="c6-desc">წმინდა ნინოს სამარხი — ქართველთა განმანათლებლის განსასვენებელი, IV საუკუნიდან.</p>
+                    <a href="#" class="church-card__link" data-i18n="card-link">გაიგე მეტი</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="regions" id="regions">
+        <div class="regions__header fade-up">
+            <span class="section-tag" data-i18n="regions-tag">რეგიონები</span>
+            <h2 class="section-title"><span data-i18n="regions-title">სად</span> <em data-i18n="regions-title-em">ვიმოგზაუროთ</em></h2>
+        </div>
+        <div class="regions__grid">
+
+            <div class="region-item fade-up" data-delay="1">
+                <div class="region-item__img-wrap">
+                    <img src="./ფოტო/კახეთი.jpeg" alt="კახეთი">
+                    <div class="region-item__text">
+                        <h3 data-i18n="r1-name">კახეთი</h3>
+                        <p data-i18n="r1-desc">ღვინის მხარე ალავერდით, ბოდბით, შუამთით</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="region-item fade-up" data-delay="2">
+                <div class="region-item__img-wrap">
+                    <img src="./ფოტო/მცხეთა.jpg" alt="მცხეთა">
+                    <div class="region-item__text">
+                        <h3 data-i18n="r2-name">მცხეთა-მთიანეთი</h3>
+                        <p data-i18n="r2-desc">სვეტიცხოვლი, ჯვარი, შიომღვიმე</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="region-item fade-up" data-delay="3">
+                <div class="region-item__img-wrap">
+                    <img src="./ფოტო/იმერეთი.jpg" alt="იმერეთი">
+                    <div class="region-item__text">
+                        <h3 data-i18n="r3-name">იმერეთი</h3>
+                        <p data-i18n="r3-desc">გელათი, მოწამეთა, კათალიკოსი</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="region-item fade-up" data-delay="4">
+                <div class="region-item__img-wrap">
+                    <img src="./ფოტო/სამცხე-ჯავახეთი.webp" alt="სამცხე-ჯავახეთი">
+                    <div class="region-item__text">
+                        <h3 data-i18n="r4-name">სამცხე-ჯავახეთი</h3>
+                        <p data-i18n="r4-desc">ვარძია, სფანდარეს ციხე, სათხე</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="location" id="location">
+        <div class="location__map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47768.12!2d44.7!3d41.84!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40440cd7f5e5df4d%3A0x36a7c32b6048b10!2sMtskheta%2C%20Georgia!5e0!3m2!1sen!2s!4v1"
+                width="100%" height="100%"
+                style="border:0; border-radius: 8px;"
+                allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <div class="location__info fade-up">
+            <h2 class="location__title"><span data-i18n="loc-title">ჩვენი</span> <em data-i18n="loc-title-em">მისამართი</em></h2>
+            <p class="location__desc" data-i18n="loc-desc">ქართული სიწმინდეები განლაგებულია მთელი საქართველოს მასშტაბით — კახეთიდან სამცხემდე. გთხოვთ, გაეცნოთ რუქას, დაგეგმოთ მარშრუტი და მოგვმართოთ ნებისმიერი კითხვისთვის.</p>
+            <div class="location__address">
+                <span class="location__label" data-i18n="loc-label-addr">მისამართი</span>
+                <p>მცხეთა, საქართველო</p>
+                <p>სვეტიცხოვლის ქ. 1</p>
+            </div>
+            <div class="location__contact">
+                <span class="location__label" data-i18n="loc-label-contact">კონტაქტი</span>
+                <a href="mailto:info@georgiachurches.ge" class="location__email">info@georgiachurches.ge</a>
+                <a href="tel:+995322000000" class="location__phone">+995 32 200-00-00</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="visit" id="visit">
+        <div class="visit__content fade-up">
+            <span class="section-tag" data-i18n="visit-tag">მოგზაურობა</span>
+            <h2 class="section-title"><span data-i18n="visit-title">მზად ხარ</span> <em data-i18n="visit-title-em">ისტორიის შეხებისთვის?</em></h2>
+            <p data-i18n="visit-desc">დაგეგმე შენი პილიგრიმობა ქართულ სიწმინდეებთან. ჩვენ დაგეხმარებით სწორი მარშრუტის შედგენაში.</p>
+            <form class="visit__form" id="visitForm" novalidate>
+                <div class="form-field">
+                    <input type="text" id="visitName" data-i18n-placeholder="visit-input-name" placeholder="შენი სახელი" />
+                    <span class="form-field__error" id="nameError"></span>
+                </div>
+                <div class="form-field">
+                    <input type="email" id="visitEmail" data-i18n-placeholder="visit-input-email" placeholder="ელ-ფოსტა" />
+                    <span class="form-field__error" id="emailError"></span>
+                </div>
+                <div class="form-field form-field--full">
+                    <select id="visitRegion">
+                        <option value="" data-i18n="visit-select-default">აირჩიე რეგიონი</option>
+                        <option value="kakheti" data-i18n="opt1">კახეთი</option>
+                        <option value="mtskheta" data-i18n="opt2">მცხეთა-მთიანეთი</option>
+                        <option value="imereti" data-i18n="opt3">იმერეთი</option>
+                        <option value="samtskhe" data-i18n="opt4">სამცხე-ჯავახეთი</option>
+                    </select>
+                    <span class="form-field__error" id="regionError"></span>
+                </div>
+                <button type="submit" id="visitBtn" data-i18n="visit-btn">გამოგვიგზავნე →</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__logo" data-i18n="footer-logo">საქართველო — ღვთის კარი</div>
+        <p class="footer__copy" data-i18n="footer-copy">© 2026 · ძველი ქართული ეკლესიები</p>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        const burger = document.getElementById('burgerBtn');
+        const menu   = document.getElementById('mobileMenu');
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            menu.classList.toggle('open');
+        });
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('open');
+                menu.classList.remove('open');
+            });
+        });
+
+        const translations = {
+            ka: {
+                'logo-sub': 'ძველი ეკლესიები',
+                'nav-history': 'ისტორია', 'nav-churches': 'ეკლესიები',
+                'nav-regions': 'რეგიონები', 'nav-map': 'რუქა',
+                'nav-contact': 'კონტაქტი', 'nav-cta': 'მოგზაურობის დაგეგმვა',
+                'hero-tag': 'აღმოაჩინე საქართველო',
+                'hero-title': 'ღვთის სახლები', 'hero-title-em': 'კლდეებსა და მთებში',
+                'hero-sub': 'საუკუნეების სიღრმიდან შემორჩენილი ქართული სულის კვალი — ეკლესიები, რომლებმაც ისტორია შეინახეს',
+                'hero-btn': 'ეკლესიების აღმოჩენა',
+                'about-tag': 'ისტორია', 'about-title': 'ქრისტიანობის ერთ-ერთი', 'about-title-em': 'უძველესი კერა',
+                'about-p1': 'საქართველომ ქრისტიანობა მიიღო IV საუკუნეში — 327 წელს. მას შემდეგ ქვეყანა ათასობით ეკლესიით, მონასტრით და სიონით დაიფარა, რომლებიც დღემდე დგანან.',
+                'about-p2': 'თითოეული ეკლესია ამბავია — ომებისა, სიყვარულისა, რწმენისა და გამძლეობის.',
+                'stat1': 'საუკუნე — ქრისტიანობის მიღება', 'stat2': 'ეკლესია მთელ საქართველოში', 'stat3': 'წელი ისტორია',
+                'churches-tag': 'ძირძველი ეკლესიები', 'churches-title': 'აღმოაჩინე', 'churches-title-em': 'საუკუნეების მოწმეები',
+                'card-link': 'გაიგე მეტი',
+                'c1-region': 'მცხეთა', 'c1-name': 'სვეტიცხოვლის კათედრალი', 'c1-desc': 'ქართული მართლმადიდებლობის სულიწმიდა — XI საუკუნის შედევრი, სადაც ქრისტეს კვართი განისვენებს.',
+                'c2-region': 'იმერეთი', 'c2-name': 'გელათის მონასტერი', 'c2-desc': 'დავით აღმაშენებლის მიერ დაარსებული — XII საუკუნის სამეცნიერო და სულიერი ცენტრი, UNESCO-ს მემკვიდრეობა.',
+                'c3-region': 'სამცხე-ჯავახეთი', 'c3-name': 'ვარძიის კლდის მონასტერი', 'c3-desc': 'კლდეში ნაკვეთი XII საუკუნის ქალაქი-მონასტერი — თამარ მეფის ეპოქის სიმბოლო.',
+                'c4-region': 'კახეთი', 'c4-name': 'ალავერდის კათედრალი', 'c4-desc': 'კახეთის სულიერი გული — XI საუკუნის გრანდიოზული ტაძარი ალაზნის ველზე.',
+                'c5-region': 'თბილისი', 'c5-name': 'მეტეხის ეკლესია', 'c5-desc': 'მტკვრის კლდეზე მდგომი — XIII საუკუნის ეკლესია, თბილისის ყველაზე ამოსაცნობი სიმბოლო.',
+                'c6-region': 'კახეთი', 'c6-name': 'ბოდბის მონასტერი', 'c6-desc': 'წმინდა ნინოს სამარხი — ქართველთა განმანათლებლის განსასვენებელი, IV საუკუნიდან.',
+                'regions-tag': 'რეგიონები', 'regions-title': 'სად', 'regions-title-em': 'ვიმოგზაუროთ',
+                'r1-name': 'კახეთი', 'r1-desc': 'ღვინის მხარე ალავერდით, ბოდბით, შუამთით',
+                'r2-name': 'მცხეთა-მთიანეთი', 'r2-desc': 'სვეტიცხოვლი, ჯვარი, შიომღვიმე',
+                'r3-name': 'იმერეთი', 'r3-desc': 'გელათი, მოწამეთა, კათალიკოსი',
+                'r4-name': 'სამცხე-ჯავახეთი', 'r4-desc': 'ვარძია, სფანდარეს ციხე, სათხე',
+                'loc-title': 'ჩვენი', 'loc-title-em': 'მისამართი',
+                'loc-desc': 'ქართული სიწმინდეები განლაგებულია მთელი საქართველოს მასშტაბით — კახეთიდან სამცხემდე. გთხოვთ, გაეცნოთ რუქას, დაგეგმოთ მარშრუტი და მოგვმართოთ ნებისმიერი კითხვისთვის.',
+                'loc-label-addr': 'მისამართი', 'loc-label-contact': 'კონტაქტი',
+                'visit-tag': 'მოგზაურობა', 'visit-title': 'მზად ხარ', 'visit-title-em': 'ისტორიის შეხებისთვის?',
+                'visit-desc': 'დაგეგმე შენი პილიგრიმობა ქართულ სიწმინდეებთან. ჩვენ დაგეხმარებით სწორი მარშრუტის შედგენაში.',
+                'visit-input-name': 'შენი სახელი', 'visit-input-email': 'ელ-ფოსტა',
+                'visit-select-default': 'აირჩიე რეგიონი', 'visit-btn': 'გამოგვიგზავნე →',
+                'visit-success': '✓ გაგზავნილია! მალე დაგიკავშირდებით.',
+                'err-name': 'სახელის შეყვანა სავალდებულოა (მინ. 2 სიმბოლო)',
+                'err-email-required': 'ელ-ფოსტის შეყვანა სავალდებულოა',
+                'err-email-format': 'ელ-ფოსტის ფორმატი არასწორია',
+                'err-region': 'გთხოვთ, აირჩიოთ რეგიონი',
+                'opt1': 'კახეთი', 'opt2': 'მცხეთა-მთიანეთი', 'opt3': 'იმერეთი', 'opt4': 'სამცხე-ჯავახეთი',
+                'footer-logo': 'საქართველო — ღვთის კარი', 'footer-copy': '© 2026 · ძველი ქართული ეკლესიები',
+            },
+            en: {
+                'logo-sub': 'Ancient Churches',
+                'nav-history': 'History', 'nav-churches': 'Churches',
+                'nav-regions': 'Regions', 'nav-map': 'Map',
+                'nav-contact': 'Contact', 'nav-cta': 'Plan a Visit',
+                'hero-tag': 'Discover Georgia',
+                'hero-title': 'Houses of God', 'hero-title-em': 'among cliffs and mountains',
+                'hero-sub': 'The traces of the Georgian soul preserved through centuries — churches that kept history alive',
+                'hero-btn': 'Explore Churches',
+                'about-tag': 'History', 'about-title': 'One of the Oldest', 'about-title-em': 'Cradles of Christianity',
+                'about-p1': 'Georgia adopted Christianity in the 4th century — in 327 AD. Since then, the country was covered with thousands of churches, monasteries and cathedrals that still stand today.',
+                'about-p2': 'Every church is a story — of wars, love, faith and resilience.',
+                'stat1': 'Century — Adoption of Christianity', 'stat2': 'Churches across Georgia', 'stat3': 'Years of History',
+                'churches-tag': 'Ancient Churches', 'churches-title': 'Discover', 'churches-title-em': 'Witnesses of Centuries',
+                'card-link': 'Learn more',
+                'c1-region': 'Mtskheta', 'c1-name': 'Svetitskhoveli Cathedral', 'c1-desc': 'The spiritual heart of Georgian Orthodoxy — an 11th-century masterpiece where the robe of Christ rests.',
+                'c2-region': 'Imereti', 'c2-name': 'Gelati Monastery', 'c2-desc': 'Founded by David the Builder — a 12th-century center of science and faith, UNESCO World Heritage Site.',
+                'c3-region': 'Samtskhe-Javakheti', 'c3-name': 'Vardzia Cave Monastery', 'c3-desc': 'A city-monastery carved into the cliff in the 12th century — a symbol of Queen Tamar\'s era.',
+                'c4-region': 'Kakheti', 'c4-name': 'Alaverdi Cathedral', 'c4-desc': 'The spiritual core of Kakheti — a grand 11th-century cathedral on the Alazani plain.',
+                'c5-region': 'Tbilisi', 'c5-name': 'Metekhi Church', 'c5-desc': 'Standing on a cliff above the Mtkvari — a 13th-century church, the most iconic symbol of Tbilisi.',
+                'c6-region': 'Kakheti', 'c6-name': 'Bodbe Monastery', 'c6-desc': 'The burial place of St. Nino — resting place of Georgia\'s enlightener, since the 4th century.',
+                'regions-tag': 'Regions', 'regions-title': 'Where to', 'regions-title-em': 'Travel',
+                'r1-name': 'Kakheti', 'r1-desc': 'Wine region with Alaverdi, Bodbe, Shuamta',
+                'r2-name': 'Mtskheta-Mtianeti', 'r2-desc': 'Svetitskhoveli, Jvari, Shiomghvime',
+                'r3-name': 'Imereti', 'r3-desc': 'Gelati, Motsameta, Catholicos',
+                'r4-name': 'Samtskhe-Javakheti', 'r4-desc': 'Vardzia, Spandare Fortress, Sathe',
+                'loc-title': 'Find', 'loc-title-em': 'Us',
+                'loc-desc': 'Georgian sanctuaries are spread across the entire country — from Kakheti to Samtskhe. Please consult the map, plan your route and contact us for any questions.',
+                'loc-label-addr': 'Address', 'loc-label-contact': 'Contact',
+                'visit-tag': 'Travel', 'visit-title': 'Ready to', 'visit-title-em': 'Touch History?',
+                'visit-desc': 'Plan your pilgrimage to Georgian sacred sites. We will help you build the right route.',
+                'visit-input-name': 'Your name', 'visit-input-email': 'Email address',
+                'visit-select-default': 'Choose a region', 'visit-btn': 'Send →',
+                'visit-success': '✓ Sent! We\'ll be in touch shortly.',
+                'err-name': 'Name is required (min. 2 characters)',
+                'err-email-required': 'Email address is required',
+                'err-email-format': 'Please enter a valid email address',
+                'err-region': 'Please choose a region',
+                'opt1': 'Kakheti', 'opt2': 'Mtskheta-Mtianeti', 'opt3': 'Imereti', 'opt4': 'Samtskhe-Javakheti',
+                'footer-logo': 'Georgia — Gateway to God', 'footer-copy': '© 2026 · Ancient Georgian Churches',
+            }
+        };
+
+        const visitForm = document.getElementById('visitForm');
+        const visitBtn  = document.getElementById('visitBtn');
+
+        function getCurrentLang() {
+            return document.documentElement.lang || 'ka';
+        }
+
+        function setFieldError(inputEl, errorEl, message) {
+            inputEl.classList.add('invalid');
+            errorEl.textContent = message;
+        }
+
+        function clearFieldError(inputEl, errorEl) {
+            inputEl.classList.remove('invalid');
+            errorEl.textContent = '';
+        }
+
+        visitForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const t = translations[getCurrentLang()];
+            let valid = true;
+
+            const nameInput   = document.getElementById('visitName');
+            const nameError   = document.getElementById('nameError');
+            const emailInput  = document.getElementById('visitEmail');
+            const emailError  = document.getElementById('emailError');
+            const regionSel   = document.getElementById('visitRegion');
+            const regionError = document.getElementById('regionError');
+
+            if (nameInput.value.trim().length < 2) {
+                setFieldError(nameInput, nameError, t['err-name']);
+                valid = false;
+            } else {
+                clearFieldError(nameInput, nameError);
+            }
+
+            const emailVal   = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailVal) {
+                setFieldError(emailInput, emailError, t['err-email-required']);
+                valid = false;
+            } else if (!emailRegex.test(emailVal)) {
+                setFieldError(emailInput, emailError, t['err-email-format']);
+                valid = false;
+            } else {
+                clearFieldError(emailInput, emailError);
+            }
+
+            if (!regionSel.value) {
+                setFieldError(regionSel, regionError, t['err-region']);
+                valid = false;
+            } else {
+                clearFieldError(regionSel, regionError);
+            }
+
+            if (valid) {
+                visitBtn.textContent = t['visit-success'];
+                visitBtn.disabled = true;
+                visitBtn.classList.add('sent');
+                visitForm.reset();
+            }
+        });
+
+        [document.getElementById('visitName'), document.getElementById('visitEmail')].forEach(input => {
+            input.addEventListener('input', () => {
+                if (input.classList.contains('invalid')) {
+                    clearFieldError(input, document.getElementById(input.id === 'visitName' ? 'nameError' : 'emailError'));
+                }
+            });
+        });
+
+        document.getElementById('visitRegion').addEventListener('change', () => {
+            const sel = document.getElementById('visitRegion');
+            if (sel.classList.contains('invalid')) clearFieldError(sel, document.getElementById('regionError'));
+        });
+
+        document.querySelectorAll('.navbar__lang').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.navbar__lang').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const lang = btn.textContent.trim() === 'ENG' ? 'en' : 'ka';
+                const t = translations[lang];
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.dataset.i18n;
+                    if (!t[key]) return;
+                    if (el.id === 'visitBtn' && visitBtn.classList.contains('sent')) return;
+                    el.textContent = t[key];
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.dataset.i18nPlaceholder;
+                    if (t[key]) el.placeholder = t[key];
+                });
+
+                const errorMap = {
+                    nameError:   document.getElementById('visitName').classList.contains('invalid')   ? t['err-name'] : '',
+                    emailError:  document.getElementById('visitEmail').classList.contains('invalid')  ? (document.getElementById('visitEmail').value.trim() ? t['err-email-format'] : t['err-email-required']) : '',
+                    regionError: document.getElementById('visitRegion').classList.contains('invalid') ? t['err-region'] : '',
+                };
+                Object.entries(errorMap).forEach(([id, msg]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = msg;
+                });
+
+                document.documentElement.lang = lang;
+            });
+        });
+    </script>
+</body>
+</html>

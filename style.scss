@@ -1,0 +1,584 @@
+
+$dark:    #2c1810;
+$brown:   #6b4226;
+$gold:    #c9a84c;
+$cream:   #f5f0e8;
+$light:   #faf7f2;
+$muted:   #8a7060;
+$text:    #5a4030;
+
+$serif:   'CormorantGaramond', serif;
+$display: 'Cinzel', serif;
+$sans:    'Barlow', sans-serif;
+
+
+@font-face {
+    font-family: 'Cinzel';
+    src: url('./fonts/Cinzel-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+@font-face {
+    font-family: 'CormorantGaramond';
+    src: url('./fonts/CormorantGaramond-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'Barlow';
+    src: url('./fonts/Barlow-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+
+*, *::before, *::after {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: $sans;
+    background-color: $light;
+    color: $dark;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { width: 100%; display: block; }
+
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    &.visible { opacity: 1; transform: translateY(0); }
+    &[data-delay="1"] { transition-delay: 0.1s; }
+    &[data-delay="2"] { transition-delay: 0.2s; }
+    &[data-delay="3"] { transition-delay: 0.3s; }
+    &[data-delay="4"] { transition-delay: 0.4s; }
+    &[data-delay="5"] { transition-delay: 0.5s; }
+    &[data-delay="6"] { transition-delay: 0.6s; }
+}
+
+
+.section-tag {
+    display: inline-block;
+    font-family: $sans;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $gold;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 2rem;
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 50%;
+        width: 1.2rem; height: 1px;
+        background-color: $gold;
+    }
+}
+
+.section-title {
+    font-family: $serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: $dark;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    em { font-style: italic; color: $brown; }
+}
+
+
+.navbar {
+    position: sticky;
+    top: 0; z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 4rem;
+    background-color: rgba($light, 0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba($gold, 0.15);
+    transition: box-shadow 0.4s, padding 0.4s;
+
+    &.scrolled {
+        box-shadow: 0 2px 24px rgba($dark, 0.08);
+        padding: 0.75rem 4rem;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        &-icon {
+            width: 40px; height: 40px;
+            background-color: $brown;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $cream;
+            font-size: 1rem;
+            flex-shrink: 0;
+            transition: background-color 0.25s;
+        }
+        &:hover &-icon { background-color: $dark; }
+        &-text { display: flex; flex-direction: column; line-height: 1.1; }
+        &-main { font-family: $display; font-size: 1rem; color: $dark; letter-spacing: 0.08em; }
+        &-sub  { font-family: $sans; font-size: 0.65rem; color: $muted; letter-spacing: 0.1em; text-transform: uppercase; }
+    }
+
+    &__links {
+        display: flex;
+        gap: 2.2rem;
+        a {
+            font-size: 0.82rem;
+            color: $text;
+            letter-spacing: 0.03em;
+            position: relative;
+            transition: color 0.25s;
+            &::after {
+                content: '';
+                position: absolute;
+                left: 0; bottom: -3px;
+                width: 0; height: 1px;
+                background-color: $gold;
+                transition: width 0.3s;
+            }
+            &:hover { color: $dark; }
+            &:hover::after { width: 100%; }
+        }
+    }
+
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    &__cta {
+        font-size: 0.78rem;
+        font-weight: 500;
+        padding: 0.65rem 1.4rem;
+        background-color: $brown;
+        color: $cream;
+        border-radius: 100px;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+        transition: background-color 0.25s, transform 0.2s;
+        &:hover { background-color: $dark; transform: translateY(-1px); }
+    }
+
+    &__langs {
+        display: flex;
+        gap: 0.2rem;
+        border: 1px solid rgba($gold, 0.3);
+        border-radius: 100px;
+        padding: 0.2rem;
+    }
+
+    &__lang {
+        font-family: $sans;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        padding: 0.25rem 0.6rem;
+        background: none;
+        border: none;
+        border-radius: 100px;
+        color: $muted;
+        cursor: pointer;
+        transition: background-color 0.2s, color 0.2s;
+        &.active { background-color: $brown; color: $cream; }
+        &:not(.active):hover { color: $dark; }
+    }
+
+    &__burger {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        span {
+            display: block;
+            width: 24px; height: 2px;
+            background-color: $dark;
+            border-radius: 2px;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+        &.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        &.open span:nth-child(2) { opacity: 0; }
+        &.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+}
+
+
+.mobile-menu {
+    display: none;
+    flex-direction: column;
+    position: fixed;
+    top: 57px; left: 0; right: 0;
+    background-color: $cream;
+    border-bottom: 1px solid rgba($gold, 0.2);
+    z-index: 99;
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s, opacity 0.3s;
+
+    &.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+
+    &__link {
+        padding: 1rem 2rem;
+        font-size: 0.88rem;
+        color: $dark;
+        border-bottom: 1px solid rgba($gold, 0.12);
+        transition: background-color 0.2s, padding-left 0.2s;
+        &:hover { background-color: rgba($gold, 0.08); padding-left: 2.5rem; }
+    }
+
+    &__cta {
+        margin: 1rem 2rem 1.5rem;
+        padding: 0.85rem 1.5rem;
+        background-color: $dark;
+        color: $cream;
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-align: center;
+        border-radius: 1px;
+        letter-spacing: 0.06em;
+    }
+}
+
+
+
+@keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes heroImgZoom {
+    from { transform: scale(1.06); }
+    to   { transform: scale(1); }
+}
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 6rem 4rem 6rem 5rem;
+        background-color: $cream;
+        z-index: 2;
+    }
+
+    &__tag {
+        display: inline-block;
+        font-size: 0.72rem; font-weight: 500;
+        letter-spacing: 0.18em; text-transform: uppercase;
+        color: $gold; margin-bottom: 1.5rem;
+        padding-left: 2rem; position: relative;
+        opacity: 0; animation: heroFadeIn 0.8s ease 0.2s forwards;
+        &::before {
+            content: '';
+            position: absolute; left: 0; top: 50%;
+            width: 1.2rem; height: 1px; background-color: $gold;
+        }
+    }
+
+    &__title {
+        font-family: $display;
+        font-size: clamp(2rem, 3.8vw, 3.6rem);
+        font-weight: 700; line-height: 1.15; color: $dark;
+        margin-bottom: 1.5rem;
+        opacity: 0; animation: heroFadeIn 0.8s ease 0.4s forwards;
+        em { font-style: italic; font-family: $serif; font-size: 1.1em; color: $brown; }
+    }
+
+    &__subtitle {
+        font-size: 0.95rem; color: $muted;
+        max-width: 440px; margin-bottom: 2.5rem; line-height: 1.9;
+        opacity: 0; animation: heroFadeIn 0.8s ease 0.6s forwards;
+    }
+
+    &__btn {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        width: fit-content; padding: 1rem 2rem;
+        background-color: $dark; color: $cream;
+        font-size: 0.82rem; font-weight: 500;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        border-radius: 1px;
+        transition: background-color 0.25s, gap 0.25s;
+        opacity: 0; animation: heroFadeIn 0.8s ease 0.8s forwards;
+        &::after { content: '→'; transition: transform 0.25s; }
+        &:hover { background-color: $brown; gap: 1rem; }
+    }
+
+    &__image-wrap {
+        position: relative; overflow: hidden; background-color: #c4b5a5;
+    }
+
+    &__img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        transform: scale(1.06);
+        animation: heroFadeIn 1.2s ease 0.1s forwards, heroImgZoom 8s ease forwards;
+    }
+
+    &__overlay {
+        position: absolute; inset: 0;
+        background: linear-gradient(160deg, rgba($dark, 0.3) 0%, rgba($brown, 0.05) 100%);
+        z-index: 1;
+    }
+}
+
+
+
+.about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; padding: 7rem 5rem;
+    background-color: $light;
+
+    &__text p { color: $muted; margin-bottom: 1rem; font-size: 0.93rem; line-height: 1.9; }
+
+    &__stats {
+        display: flex; flex-direction: column;
+        justify-content: center; gap: 2.5rem;
+        border-left: 1px solid rgba($gold, 0.25);
+        padding-left: 4rem;
+    }
+}
+
+.stat {
+    &__number { display: block; font-family: $serif; font-size: 3rem; color: $brown; line-height: 1; margin-bottom: 0.4rem; }
+    &__label  { font-size: 0.78rem; color: $muted; letter-spacing: 0.05em; text-transform: uppercase; }
+}
+
+.churches {
+    padding: 7rem 5rem; background-color: $cream;
+    &__header { text-align: center; margin-bottom: 4rem; }
+    &__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+}
+
+.church-card {
+    background-color: $light; border-radius: 2px; overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+    &:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba($dark, 0.14); }
+
+    &__img-wrap {
+        height: 240px; overflow: hidden; background-color: #c4b5a5; position: relative;
+        img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        &::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba($dark, 0.5) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.4s;
+        }
+    }
+    &:hover &__img-wrap img { transform: scale(1.08); }
+    &:hover &__img-wrap::after { opacity: 1; }
+
+    &__body { padding: 1.6rem; }
+    &__region { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: $gold; display: block; margin-bottom: 0.5rem; }
+    &__name { font-family: $serif; font-size: 1.35rem; font-weight: 400; color: $dark; margin-bottom: 0.7rem; line-height: 1.25; }
+    &__desc { font-size: 0.83rem; color: $muted; line-height: 1.75; margin-bottom: 1.3rem; }
+    &__link {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        font-size: 0.78rem; font-weight: 500; color: $brown;
+        letter-spacing: 0.06em; text-transform: uppercase;
+        transition: gap 0.25s;
+        &::after { content: '→'; }
+        &:hover { gap: 0.7rem; }
+    }
+}
+
+.regions {
+    padding: 7rem 5rem; background-color: $light;
+    &__header { text-align: center; margin-bottom: 4rem; }
+    &__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+}
+
+.region-item {
+    cursor: pointer; position: relative;
+
+    &__img-wrap {
+        height: 320px; overflow: hidden;
+        background-color: #c4b5a5; border-radius: 2px; position: relative;
+        img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        &::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba($dark, 0.75) 0%, transparent 55%);
+            transition: opacity 0.4s; opacity: 0.6;
+        }
+    }
+
+    &:hover &__img-wrap img { transform: scale(1.07); }
+    &:hover &__img-wrap::after { opacity: 0.85; }
+
+    &__text {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 1.5rem; z-index: 2;
+        transform: translateY(4px); transition: transform 0.4s;
+    }
+    &:hover &__text { transform: translateY(0); }
+
+    h3 { font-family: $serif; font-size: 1.2rem; font-weight: 400; color: $cream; margin-bottom: 0.3rem; }
+    p {
+        font-size: 0.76rem; color: rgba($cream, 0.7);
+        opacity: 0; transform: translateY(8px);
+        transition: opacity 0.4s 0.05s, transform 0.4s 0.05s;
+    }
+    &:hover p { opacity: 1; transform: translateY(0); }
+}
+
+.location {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    min-height: 520px; background-color: #1e1008;
+
+    &__map {
+        padding: 3rem 2rem 3rem 3rem;
+        iframe {
+            width: 100%; height: 100%; min-height: 400px;
+            border-radius: 8px; display: block;
+            border: 0; filter: contrast(1.02) saturate(0.95);
+        }
+    }
+
+    &__info {
+        padding: 4rem 3.5rem 4rem 2.5rem;
+        display: flex; flex-direction: column;
+        justify-content: center; gap: 2rem;
+    }
+
+    &__title {
+        font-family: $serif;
+        font-size: clamp(2rem, 3.5vw, 2.8rem);
+        font-weight: 400; color: $cream; line-height: 1.15;
+        em { font-style: italic; color: $gold; }
+    }
+
+    &__desc { font-size: 0.88rem; color: rgba($cream, 0.55); line-height: 1.85; }
+
+    &__address, &__contact { display: flex; flex-direction: column; gap: 0.3rem; }
+
+    &__label {
+        font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em;
+        text-transform: uppercase; color: $gold; margin-bottom: 0.4rem;
+    }
+
+    &__address p { font-size: 0.9rem; color: rgba($cream, 0.8); line-height: 1.6; }
+
+    &__email, &__phone {
+        font-size: 0.88rem; color: $gold; transition: color 0.2s; width: fit-content;
+        &:hover { color: lighten($gold, 10%); }
+    }
+}
+
+.visit {
+    padding: 8rem 5rem; background-color: $dark;
+    text-align: center; position: relative; overflow: hidden;
+
+    &::before {
+        content: ''; position: absolute;
+        top: -80px; left: 50%; transform: translateX(-50%);
+        width: 1px; height: 80px;
+        background: linear-gradient(to bottom, transparent, rgba($gold, 0.4));
+    }
+
+    &__content {
+        max-width: 600px; margin: 0 auto; position: relative; z-index: 1;
+        .section-tag { color: $gold; }
+        .section-title { color: $cream; em { color: $gold; } }
+        p { color: rgba($cream, 0.55); margin-bottom: 2.5rem; font-size: 0.93rem; line-height: 1.9; }
+    }
+
+    &__form {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem;
+
+        input, select {
+            padding: 1rem 1.2rem;
+            background-color: rgba(white, 0.05);
+            border: 1px solid rgba(white, 0.08);
+            border-radius: 1px; color: $cream;
+            font-family: $sans; font-size: 0.83rem;
+            outline: none; transition: border-color 0.25s, background-color 0.25s;
+            &::placeholder { color: rgba($cream, 0.3); }
+            &:focus { border-color: rgba($gold, 0.6); background-color: rgba(white, 0.08); }
+            option { background-color: $dark; color: $cream; }
+        }
+        select { cursor: pointer; }
+
+        button {
+            grid-column: span 2; margin-top: 0.4rem;
+            padding: 1.1rem; background-color: $gold; color: $dark;
+            font-family: $sans; font-size: 0.82rem; font-weight: 600;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            border: none; border-radius: 1px; cursor: pointer;
+            transition: background-color 0.25s, transform 0.25s;
+            &:hover { background-color: lighten($gold, 8%); transform: translateY(-2px); }
+        }
+    }
+}
+
+.footer {
+    padding: 2.5rem 5rem; background-color: #1a0d06;
+    display: flex; align-items: center; justify-content: space-between;
+    &__logo { font-family: $serif; font-size: 1rem; color: $cream; font-style: italic; letter-spacing: 0.06em; }
+    &__copy  { font-size: 0.72rem; color: rgba($cream, 0.28); letter-spacing: 0.06em; }
+}
+
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0.9rem 1.5rem;
+        &.scrolled { padding: 0.75rem 1.5rem; }
+        &__right { display: none; }
+    }
+    .hero {
+        grid-template-columns: 1fr; min-height: auto;
+        &__image-wrap { height: 55vw; }
+        &__content { padding: 5rem 2rem 4rem; }
+    }
+    .about {
+        grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem;
+        &__stats {
+            border-left: none; border-top: 1px solid rgba($gold, 0.25);
+            padding-left: 0; padding-top: 2.5rem;
+            flex-direction: row; flex-wrap: wrap; gap: 2rem;
+        }
+    }
+    .churches { padding: 5rem 2rem; &__grid { grid-template-columns: repeat(2, 1fr); } }
+    .regions  { padding: 5rem 2rem; &__grid { grid-template-columns: repeat(2, 1fr); } }
+    .location {
+        grid-template-columns: 1fr;
+        &__map { padding: 2rem 2rem 0; iframe { min-height: 300px; } }
+        &__info { padding: 2.5rem 2rem; gap: 1.5rem; }
+    }
+    .visit  { padding: 5rem 2rem; }
+    .footer { padding: 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+@media (max-width: 640px) {
+    .navbar__links, .navbar__cta { display: none; }
+    .navbar__burger { display: flex; }
+    .mobile-menu { display: flex; }
+    .churches__grid { grid-template-columns: 1fr; }
+    .regions__grid  { grid-template-columns: 1fr 1fr; }
+    .region-item__img-wrap { height: 220px; }
+    .region-item p { opacity: 1; transform: translateY(0); }
+    .visit__form { grid-template-columns: 1fr; button { grid-column: span 1; } }
+}
